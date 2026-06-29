@@ -14,7 +14,10 @@
 | [📖 Рецепты](recipes/) | Все рецепты разбиты по категориям |
 | [🍿 Снеки](recipes/snacks.md) | 10 снеков: для кино и прогулок |
 | [💡 tips.md](tips.md) | Лайфхаки, хранение, замена продуктов |
-| [📅 weeks/week-1.md](weeks/week-1.md) | Готовая первая неделя |
+| [📅 weeks/week-1.md](weeks/week-1.md) | Неделя 1 — меню |
+| [📅 weeks/week-2.md](weeks/week-2.md) | Неделя 2 — меню |
+| [📅 weeks/week-3.md](weeks/week-3.md) | Неделя 3 — меню |
+| [📅 weeks/week-4.md](weeks/week-4.md) | Неделя 4 — меню |
 
 ---
 
