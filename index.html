@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍽️ Лечебное меню после пересадки почки</title>
+<style>
+:root {
+  --green: #4a9c5d; --light: #f5f0e8; --card: #fff;
+  --text: #333; --muted: #777; --red: #d4554c;
+  --border: #e0d6c8; --accent: #f0e6d3;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, 'Segoe UI', system-ui, sans-serif; background: var(--light); color: var(--text); line-height: 1.5; }
+header { background: var(--green); color: #fff; padding: 20px; text-align: center; }
+header h1 { font-size: 1.4em; }
+header p { opacity: .85; font-size: .9em; margin-top: 4px; }
+.container { max-width: 720px; margin: 0 auto; padding: 12px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 4px; margin: 16px 0 8px; flex-wrap: wrap; }
+.tab { padding: 8px 16px; border: 2px solid var(--green); border-radius: 20px; cursor: pointer; font-size: .9em; font-weight: 600; background: #fff; color: var(--green); transition: .2s; }
+.tab.active, .tab:hover { background: var(--green); color: #fff; }
+.tab-all { border-color: #c9a94e; color: #c9a94e; }
+.tab-all.active, .tab-all:hover { background: #c9a94e; color: #fff; }
+
+/* Week panel */
+.week-panel { display: none; }
+.week-panel.active { display: block; }
+
+/* Day card */
+.day-card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 8px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.day-header { font-weight: 700; font-size: 1em; margin-bottom: 8px; color: var(--green); }
+.day-meals { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.meal { font-size: .85em; }
+.meal-label { color: var(--muted); font-size: .75em; }
+.recipe-link { color: var(--green); text-decoration: none; font-weight: 500; }
+.recipe-link:hover { text-decoration: underline; }
+
+/* Notes */
+.notes { background: #fffef5; border-left: 4px solid #c9a94e; padding: 12px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+.notes h4 { color: #c9a94e; margin-bottom: 4px; }
+
+/* Sections */
+.section { background: var(--card); border-radius: 12px; padding: 16px; margin: 12px 0; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+.section h2 { color: var(--green); font-size: 1.1em; margin-bottom: 10px; border-bottom: 2px solid var(--accent); padding-bottom: 6px; }
+.section h3 { font-size: .95em; margin: 10px 0 4px; color: #555; }
+
+/* Shopping list */
+.shop-cat { margin-bottom: 12px; }
+.shop-cat h3 { color: var(--green); font-size: .95em; margin-bottom: 4px; }
+.shop-item { display: flex; align-items: flex-start; gap: 8px; padding: 3px 0; font-size: .85em; }
+.shop-item input { margin-top: 3px; accent-color: var(--green); }
+.shop-item label { cursor: pointer; }
+.shop-item .qty { color: var(--muted); font-size: .8em; margin-left: 4px; }
+
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: .85em; }
+th, td { padding: 6px 8px; text-align: left; border-bottom: 1px solid var(--border); }
+th { color: var(--green); font-weight: 600; background: #fafaf5; }
+tr:hover { background: #fafaf5; }
+
+/* Tags */
+.tag { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: .75em; font-weight: 600; }
+.tag-ok { background: #e6f4e6; color: #3a7a3a; }
+.tag-no { background: #fde8e8; color: #b33; }
+.tag-ost { background: #fff3e0; color: #c97a20; }
+
+/* Footer */
+footer { text-align: center; padding: 20px; color: var(--muted); font-size: .8em; }
+
+/* Print */
+@media print {
+  .tabs, .tab-all { display: none; }
+  .week-panel { display: block !important; page-break-before: always; }
+  body { background: #fff; font-size: 12px; }
+  .day-card, .section { box-shadow: none; border: 1px solid #ddd; }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .day-meals { grid-template-columns: 1fr; }
+  header h1 { font-size: 1.1em; }
+  .tab { padding: 6px 12px; font-size: .8em; }
+}
+
+/* Print button */
+.print-btn { background: var(--green); color: #fff; border: none; padding: 8px 20px; border-radius: 20px; cursor: pointer; font-size: .85em; font-weight: 600; }
+.print-btn:hover { opacity: .9; }
+
+/* Бюджет */
+.budget { display: flex; gap: 12px; flex-wrap: wrap; }
+.budget-item { background: var(--accent); padding: 8px 14px; border-radius: 8px; font-size: .85em; }
+.budget-item strong { color: var(--green); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍽️ Лечебное меню после пересадки почки</h1>
+  <p>📅 4-недельная ротация | 👥 2–3 чел. | ⚕️ Низкий натрий | Без грейпфрута!</p>
+</header>
+
+<div class="container">
+
+  <!-- Tabs -->
+  <div class="tabs" id="tabBar">
+    <div class="tab active" data-week="1">📅 Неделя 1</div>
+    <div class="tab" data-week="2">📅 Неделя 2</div>
+    <div class="tab" data-week="3">📅 Неделя 3</div>
+    <div class="tab" data-week="4">📅 Неделя 4</div>
+    <div class="tab tab-all" data-week="shop">🛒 Список покупок</div>
+    <div class="tab tab-all" data-week="season">🧂 Приправы</div>
+  </div>
+  <button class="print-btn" onclick="window.print()" style="float:right;margin-top:-40px;">🖨️ Печать</button>
+
+  <!-- Week 1 -->
+  <div class="week-panel active" id="w1">
+    <h2 style="color:var(--green);margin-bottom:8px;">📅 Неделя 1</h2>
+
+    <div class="day-card"><div class="day-header">🍳 Понедельник</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br><a class="recipe-link" href="#rec-oatmeal">Овсянка с яблоком</a></div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-chicken-soup">Куриный суп</a></div>
+      <div><span class="meal-label">🍗 Ужин</span><br><a class="recipe-link" href="#rec-cutlets">Котлеты паровые</a> + гречка</div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-apple-chips">Яблочные чипсы</a></div>
+    </div></div>
+
+    <div class="day-card"><div class="day-header">🧀 Вторник</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br>Творог + банан</div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-pollock">Минтай запечённый</a> + рис</div>
+      <div><span class="meal-label">🍗 Ужин</span><br><a class="recipe-link" href="#rec-ragu">Овощное рагу</a></div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-chickpea">Нутовые хрустики</a></div>
+    </div></div>
+
+    <div class="day-card"><div class="day-header">🥧 Среда</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br><a class="recipe-link" href="#rec-casserole">Творожная запеканка</a></div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-buckwheat-soup">Гречневый суп</a></div>
+      <div><span class="meal-label">🍗 Ужин</span><br>Макароны + <a class="recipe-link" href="#rec-meatballs">тефтели</a></div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-zucchini">Кабачковые палочки</a></div>
+    </div></div>
+
+    <div class="day-card"><div class="day-header">🥔 Четверг</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br>Овсянка с ягодами</div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-puree">Пюре</a> + хек отварной</div>
+      <div><span class="meal-label">🍗 Ужин</span><br>Запеканка + кефир</div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-lavash">Лаваш-рулетики</a></div>
+    </div></div>
+
+    <div class="day-card"><div class="day-header">🎃 Пятница</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br>Яйцо + гречка</div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-pumpkin-soup">Тыквенный суп</a></div>
+      <div><span class="meal-label">🍗 Ужин</span><br>Рис + <a class="recipe-link" href="#rec-chicken-zucchini">курица с кабачком</a></div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-pear">Груша с корицей</a></div>
+    </div></div>
+
+    <div class="day-card"><div class="day-header">🍖 Суббота</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br>Творог + груша</div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-meatball-soup">Суп с фрикадельками</a></div>
+      <div><span class="meal-label">🍗 Ужин</span><br>Гречка + <a class="recipe-link" href="#rec-fish-cutlets">рыбные котлеты</a></div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-energy">Энерго-шарики</a></div>
+    </div></div>
+
+    <div class="day-card"><div class="day-header">🍗 Воскресенье</div><div class="day-meals">
+      <div><span class="meal-label">🥣 Завтрак</span><br>Овсянка + банан</div>
+      <div><span class="meal-label">🍲 Обед</span><br><a class="recipe-link" href="#rec-baked-chicken">Курица с картошкой</a></div>
+      <div><span class="meal-label">🍗 Ужин</span><br>Кефир + запеканка + яблоко</div>
+      <div><span class="meal-label">🍿 Снек</span><br><a class="recipe-link" href="#rec-oat-cookies">Овсяное печенье</a></div>
+    </div></div>
+
+    <div class="notes"><h4>📝 Заметки на неделю</h4>
+      • В Пн свари побольше бульона — пригодится на среду<br>
+      • Запеканку делай в среду утром — хватит на чт и вс<br>
+      • Котлеты слепи в воскресенье — заморозь половину<br>
+      • Овощное рагу вари кастрюлю — на вт и ещё на неделе
+    </div>
+  </div>
+
+  <!-- Week 2 -->
+  <div class="week-panel" id="w2">
+    <h2 style="color:var(--green);margin-bottom:8px;">📅 Неделя 2</h2>
+
+    <div class="day-card"><div class="day-header">🍳 Пн</div><div class="day-meals">
+      <div>🥣 Овсянка с ягодами</div><div>🍲 <a class="recipe-link" href="#rec-pumpkin-soup">Тыквенный суп</a></div>
+      <div>🍗 Рис + <a class="recipe-link" href="#rec-pollock">минтай запечённый</a></div><div>🍿 <a class="recipe-link" href="#rec-energy">Энерго-шарики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🧀 Вт</div><div class="day-meals">
+      <div>🥣 Творог + груша</div><div>🍲 <a class="recipe-link" href="#rec-chicken-soup">Куриный суп</a></div>
+      <div>🍗 Гречка + <a class="recipe-link" href="#rec-cutlets">котлеты</a></div><div>🍿 <a class="recipe-link" href="#rec-apple-chips">Яблочные чипсы</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🥧 Ср</div><div class="day-meals">
+      <div>🥣 <a class="recipe-link" href="#rec-casserole">Запеканка</a></div><div>🍲 <a class="recipe-link" href="#rec-meatball-soup">Суп с фрикадельками</a></div>
+      <div>🍗 Макароны + <a class="recipe-link" href="#rec-meatballs">тефтели</a></div><div>🍿 <a class="recipe-link" href="#rec-chickpea">Нутовые хрустики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🥔 Чт</div><div class="day-meals">
+      <div>🥣 Яйцо + гречка</div><div>🍲 <a class="recipe-link" href="#rec-puree">Пюре</a> + <a class="recipe-link" href="#rec-fish-cutlets">рыбные котлеты</a></div>
+      <div>🍗 Запеканка + кефир</div><div>🍿 <a class="recipe-link" href="#rec-lavash">Лаваш-рулетики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🎃 Пт</div><div class="day-meals">
+      <div>🥣 Овсянка + банан</div><div>🍲 <a class="recipe-link" href="#rec-buckwheat-soup">Гречневый суп</a></div>
+      <div>🍗 Рис + <a class="recipe-link" href="#rec-chicken-zucchini">курица с кабачком</a></div><div>🍿 <a class="recipe-link" href="#rec-pear">Груша с корицей</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🍖 Сб</div><div class="day-meals">
+      <div>🥣 Творог + яблоко</div><div>🍲 <a class="recipe-link" href="#rec-baked-chicken">Курица с картошкой</a></div>
+      <div>🍗 <a class="recipe-link" href="#rec-ragu">Рагу</a> + яйцо</div><div>🍿 <a class="recipe-link" href="#rec-zucchini">Кабачковые палочки</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🍗 Вс</div><div class="day-meals">
+      <div>🥣 Овсянка + ягоды</div><div>🍲 <a class="recipe-link" href="#rec-puree">Пюре</a> + <a class="recipe-link" href="#rec-pollock">минтай</a></div>
+      <div>🍗 Кефир + запеканка</div><div>🍿 <a class="recipe-link" href="#rec-oat-cookies">Овсяное печенье</a></div>
+    </div></div>
+
+    <div class="notes"><h4>📝 Заметки</h4>
+      • В чт свари побольше картошки — на пюре и на вс<br>
+      • Запеканку делай в среду — на ср (ужин), чт (ужин) и вс<br>
+      • Фрикадельки — половину в морозилку на неделю 3
+    </div>
+  </div>
+
+  <!-- Week 3 -->
+  <div class="week-panel" id="w3">
+    <h2 style="color:var(--green);margin-bottom:8px;">📅 Неделя 3</h2>
+
+    <div class="day-card"><div class="day-header">🍳 Пн</div><div class="day-meals">
+      <div>🥣 Яйцо + гречка</div><div>🍲 <a class="recipe-link" href="#rec-chicken-soup">Куриный суп</a></div>
+      <div>🍗 Гречка + <a class="recipe-link" href="#rec-meatballs">тефтели</a></div><div>🍿 <a class="recipe-link" href="#rec-apple-chips">Яблочные чипсы</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🧀 Вт</div><div class="day-meals">
+      <div>🥣 Овсянка + яблоко</div><div>🍲 <a class="recipe-link" href="#rec-pumpkin-soup">Тыквенный суп</a></div>
+      <div>🍗 Рис + <a class="recipe-link" href="#rec-fish-cutlets">рыбные котлеты</a></div><div>🍿 <a class="recipe-link" href="#rec-chickpea">Нутовые хрустики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🥧 Ср</div><div class="day-meals">
+      <div>🥣 <a class="recipe-link" href="#rec-casserole">Запеканка</a></div><div>🍲 <a class="recipe-link" href="#rec-meatball-soup">Суп с фрикадельками</a></div>
+      <div>🍗 Макароны + <a class="recipe-link" href="#rec-chicken-zucchini">курица с кабачком</a></div><div>🍿 <a class="recipe-link" href="#rec-lavash">Лаваш-рулетики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🥔 Чт</div><div class="day-meals">
+      <div>🥣 Творог + банан</div><div>🍲 Рис + <a class="recipe-link" href="#rec-pollock">минтай</a></div>
+      <div>🍗 <a class="recipe-link" href="#rec-ragu">Овощное рагу</a></div><div>🍿 <a class="recipe-link" href="#rec-pear">Груша с корицей</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🎃 Пт</div><div class="day-meals">
+      <div>🥣 Овсянка с ягодами</div><div>🍲 <a class="recipe-link" href="#rec-buckwheat-soup">Гречневый суп</a></div>
+      <div>🍗 <a class="recipe-link" href="#rec-puree">Пюре</a> + <a class="recipe-link" href="#rec-cutlets">котлеты</a></div><div>🍿 <a class="recipe-link" href="#rec-zucchini">Кабачковые палочки</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🍖 Сб</div><div class="day-meals">
+      <div>🥣 Творог + груша</div><div>🍲 <a class="recipe-link" href="#rec-baked-chicken">Курица с картошкой</a></div>
+      <div>🍗 Гречка + яйцо + огурец</div><div>🍿 <a class="recipe-link" href="#rec-energy">Энерго-шарики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🍗 Вс</div><div class="day-meals">
+      <div>🥣 Овсянка + банан</div><div>🍲 <a class="recipe-link" href="#rec-chicken-soup">Куриный суп</a></div>
+      <div>🍗 Запеканка + кефир + яблоко</div><div>🍿 <a class="recipe-link" href="#rec-oat-cookies">Овсяное печенье</a></div>
+    </div></div>
+
+    <div class="notes"><h4>📝 Заметки</h4>
+      • В Пн свари двойную порцию гречки — на пн (ужин) и сб<br>
+      • Куриный бульон в пн — оставь половину на вс<br>
+      • Фрикадельки из морозилки (с недели 2)
+    </div>
+  </div>
+
+  <!-- Week 4 -->
+  <div class="week-panel" id="w4">
+    <h2 style="color:var(--green);margin-bottom:8px;">📅 Неделя 4</h2>
+
+    <div class="day-card"><div class="day-header">🍳 Пн</div><div class="day-meals">
+      <div>🥣 Овсянка + яблоко</div><div>🍲 <a class="recipe-link" href="#rec-meatball-soup">Суп с фрикадельками</a></div>
+      <div>🍗 Рис + <a class="recipe-link" href="#rec-fish-cutlets">рыбные котлеты</a></div><div>🍿 <a class="recipe-link" href="#rec-apple-chips">Яблочные чипсы</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🧀 Вт</div><div class="day-meals">
+      <div>🥣 <a class="recipe-link" href="#rec-casserole">Запеканка</a></div><div>🍲 <a class="recipe-link" href="#rec-pumpkin-soup">Тыквенный суп</a></div>
+      <div>🍗 Гречка + <a class="recipe-link" href="#rec-chicken-zucchini">курица с кабачком</a></div><div>🍿 <a class="recipe-link" href="#rec-chickpea">Нутовые хрустики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🥧 Ср</div><div class="day-meals">
+      <div>🥣 Яйцо + гречка</div><div>🍲 <a class="recipe-link" href="#rec-chicken-soup">Куриный суп</a></div>
+      <div>🍗 <a class="recipe-link" href="#rec-puree">Пюре</a> + <a class="recipe-link" href="#rec-meatballs">тефтели</a></div><div>🍿 <a class="recipe-link" href="#rec-lavash">Лаваш-рулетики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🥔 Чт</div><div class="day-meals">
+      <div>🥣 Овсянка с ягодами</div><div>🍲 Рис + <a class="recipe-link" href="#rec-pollock">минтай</a></div>
+      <div>🍗 <a class="recipe-link" href="#rec-ragu">Овощное рагу</a></div><div>🍿 <a class="recipe-link" href="#rec-pear">Груша с корицей</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🎃 Пт</div><div class="day-meals">
+      <div>🥣 Творог + груша</div><div>🍲 <a class="recipe-link" href="#rec-buckwheat-soup">Гречневый суп</a></div>
+      <div>🍗 Макароны + <a class="recipe-link" href="#rec-cutlets">котлеты</a></div><div>🍿 <a class="recipe-link" href="#rec-zucchini">Кабачковые палочки</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🍖 Сб</div><div class="day-meals">
+      <div>🥣 Овсянка + банан</div><div>🍲 <a class="recipe-link" href="#rec-baked-chicken">Курица с картошкой</a></div>
+      <div>🍗 Гречка + яйцо + огурец</div><div>🍿 <a class="recipe-link" href="#rec-energy">Энерго-шарики</a></div>
+    </div></div>
+    <div class="day-card"><div class="day-header">🍗 Вс</div><div class="day-meals">
+      <div>🥣 Творог + яблоко</div><div>🍲 <a class="recipe-link" href="#rec-puree">Пюре</a> + <a class="recipe-link" href="#rec-fish-cutlets">рыбные котлеты</a></div>
+      <div>🍗 Запеканка + кефир</div><div>🍿 <a class="recipe-link" href="#rec-oat-cookies">Овсяное печенье</a></div>
+    </div></div>
+
+    <div class="notes"><h4>📝 Заметки</h4>
+      • Запеканку делай во вт утром — на вт (завтрак) и вс (ужин)<br>
+      • Это последняя неделя! Проверь остатки в морозилке<br>
+      • Куриную грудку в ср — часть заморозь
+    </div>
+  </div>
+
+  <!-- Shopping list -->
+  <div class="week-panel" id="shop">
+    <div class="section">
+      <h2>🛒 Список покупок на неделю</h2>
+
+      <div class="shop-cat"><h3>🥩 Мясо и рыба</h3>
+        <div class="shop-item"><input type="checkbox" id="s1"><label for="s1">Куриная грудка <span class="qty">1.2 кг</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="s2"><label for="s2">Куриные бёдра (без кожи) <span class="qty">4 шт</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="s3"><label for="s3">Фарш куриный <span class="qty">500 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="s4"><label for="s4">Фарш индейки <span class="qty">500 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="s5"><label for="s5">Минтай (филе) <span class="qty">1 кг</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="s6"><label for="s6">Хек (филе) <span class="qty">500 г</span></label></div>
+      </div>
+
+      <div class="shop-cat"><h3>🥛 Молочные продукты</h3>
+        <div class="shop-item"><input type="checkbox" id="d1"><label for="d1">Творог 5% <span class="qty">2 кг</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="d2"><label for="d2">Кефир <span class="qty">1 л</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="d3"><label for="d3">Сметана <span class="qty">500 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="d4"><label for="d4">Молоко <span class="qty">500 мл</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="d5"><label for="d5">Масло сливочное <span class="qty">180 г</span></label></div>
+      </div>
+
+      <div class="shop-cat"><h3>🥚 Яйца</h3>
+        <div class="shop-item"><input type="checkbox" id="e1"><label for="e1">Яйца <span class="qty">20 шт</span></label></div>
+      </div>
+
+      <div class="shop-cat"><h3>🥔 Овощи</h3>
+        <div class="shop-item"><input type="checkbox" id="v1"><label for="v1">Картофель <span class="qty">3 кг</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v2"><label for="v2">Морковь <span class="qty">1.5 кг</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v3"><label for="v3">Лук <span class="qty">2 кг</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v4"><label for="v4">Кабачок <span class="qty">2 шт</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v5"><label for="v5">Капуста <span class="qty">1 кочан</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v6"><label for="v6">Тыква <span class="qty">600 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v7"><label for="v7">Чеснок <span class="qty">2 головки</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="v8"><label for="v8">Огурцы <span class="qty">3 шт</span></label></div>
+      </div>
+
+      <div class="shop-cat"><h3>🍎 Фрукты</h3>
+        <div class="shop-item"><input type="checkbox" id="f1"><label for="f1">Яблоки <span class="qty">10 шт</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="f2"><label for="f2">Бананы <span class="qty">7 шт</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="f3"><label for="f3">Груши <span class="qty">5 шт</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="f4"><label for="f4">Ягоды замороженные <span class="qty">400 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="f5"><label for="f5">Лимоны <span class="qty">2 шт</span></label></div>
+      </div>
+
+      <div class="shop-cat"><h3>🌾 Крупы и бакалея</h3>
+        <div class="shop-item"><input type="checkbox" id="g1"><label for="g1">Овсяные хлопья <span class="qty">400 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g2"><label for="g2">Гречка <span class="qty">600 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g3"><label for="g3">Рис <span class="qty">500 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g4"><label for="g4">Макароны <span class="qty">300 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g5"><label for="g5">Вермишель-паутинка <span class="qty">100 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g6"><label for="g6">Манка <span class="qty">200 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g7"><label for="g7">Мука <span class="qty">200 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g8"><label for="g8">Томатная паста (без соли!) <span class="qty">1 банка</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g9"><label for="g9">Лаваш тонкий <span class="qty">2 шт</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="g10"><label for="g10">Хлеб <span class="qty">1 буханка</span></label></div>
+      </div>
+
+      <div class="shop-cat"><h3>🥜 Орехи и сухофрукты</h3>
+        <div class="shop-item"><input type="checkbox" id="n1"><label for="n1">Семечки тыквенные <span class="qty">50 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="n2"><label for="n2">Нут сухой <span class="qty">200 г</span></label></div>
+        <div class="shop-item"><input type="checkbox" id="n3"><label for="n3">Орехи грецкие <span class="qty">100 г</span></label></div>
+      </div>
+
+      <div style="margin-top:12px;padding:10px;background:#fde8e8;border-radius:8px;">
+        <strong>⚠️ НЕ ПОКУПАТЬ!</strong><br>
+        <span class="tag tag-no">Грейпфрут, помело, свити</span>
+        <span class="tag tag-no">Соль, соевый соус</span>
+        <span class="tag tag-no">Колбасы, копчёности</span>
+        <span class="tag tag-no">Чипсы, сухарики</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Seasonings -->
+  <div class="week-panel" id="season">
+    <div class="section">
+      <h2>🧂 Безопасные приправы</h2>
+      <p style="color:var(--red);font-weight:600;margin-bottom:12px;">⚠️ Соль — минимум! Заменители с калием — смертельно опасны!</p>
+
+      <table>
+        <tr><th>Приправа</th><th>Вкус</th><th>Лучше всего к</th></tr>
+        <tr><td>Укроп</td><td>Свежий, травяной</td><td>Рыба, супы, творог</td></tr>
+        <tr><td>Петрушка</td><td>Яркий, зелёный</td><td>Салаты, супы, мясо</td></tr>
+        <tr><td>Базилик</td><td>Пряный, сладковатый</td><td>Курица, паста, рыба</td></tr>
+        <tr><td>Орегано</td><td>Итальянский</td><td>Мясо, овощи, супы</td></tr>
+        <tr><td>Чеснок</td><td>Острый, ароматный</td><td>Всё кроме завтрака</td></tr>
+        <tr><td>Паприка сладкая</td><td>Дымно-сладкий</td><td>Курица, рагу, картошка</td></tr>
+        <tr><td>Куркума</td><td>Тёплый, земляной</td><td>Рис, супы, омлет</td></tr>
+        <tr><td>Чёрный перец</td><td>Классика</td><td>Всё</td></tr>
+        <tr><td>Тимьян</td><td>Лесной аромат</td><td>Мясо, запеканки</td></tr>
+        <tr><td>Лавровый лист</td><td>Глубокий</td><td>Супы, бульоны</td></tr>
+        <tr><td>Кориандр</td><td>Цитрусово-пряный</td><td>Мясо, рыба, фарш</td></tr>
+        <tr><td>Корица</td><td>Сладкий, тёплый</td><td>Каши, творог, запеканки</td></tr>
+        <tr><td>Лимонный сок</td><td>Кислинка</td><td>Рыба, салаты, чай</td></tr>
+        <tr><td>Зелёный лук</td><td>Свежий, острый</td><td>Салаты, супы, омлет</td></tr>
+        <tr><td>Имбирь сушёный</td><td>Жгучий, тёплый</td><td>Чай, курица, рис</td></tr>
+        <tr><td>Ванилин</td><td>Сладкий</td><td>Творог, каши</td></tr>
+        <tr><td>Мускатный орех</td><td>Тёплый, пряный</td><td>Пюре, творог</td></tr>
+      </table>
+
+      <div style="background:var(--accent);padding:12px;border-radius:8px;margin-top:12px;">
+        <strong>🧂 Домашняя смесь вместо соли:</strong><br>
+        1 ч.л. паприки + 1 ч.л. чеснока + ½ ч.л. перца + 1 ч.л. укропа + ½ ч.л. орегано — смешай и храни в банке!
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div class="section" id="rules">
+    <h2>⚠️ Главные правила</h2>
+    <table>
+      <tr><th>✅ Можно</th><th>❌ Нельзя</th></tr>
+      <tr><td>Домашняя еда</td><td>Фастфуд, колбасы, консервы</td></tr>
+      <tr><td>Отварное/запечённое/паровое</td><td>Жареное, копчёное, маринады</td></tr>
+      <tr><td>Мытые фрукты/овощи</td><td><strong>Грейпфрут, помело, свити</strong></td></tr>
+      <tr><td>Чай, вода 1.5-2 л/день</td><td>Алкоголь, газировки</td></tr>
+      <tr><td>Творог, кефир, йогурт</td><td>Сырое молоко</td></tr>
+      <tr><td>Яйца всмятку/омлет</td><td>Яйца сырые/глазунья</td></tr>
+      <tr><td>Домашние снеки</td><td>Чипсы, сухарики</td></tr>
+      <tr><td>Свои приправы</td><td>Соевый соус, кетчуп</td></tr>
+    </table>
+  </div>
+
+  <!-- Budget -->
+  <div class="section">
+    <h2>💰 Бюджет на неделю</h2>
+    <div class="budget">
+      <div class="budget-item">🥩 Мясо/рыба <strong>~1500 ₽</strong></div>
+      <div class="budget-item">🥛 Молочка <strong>~1000 ₽</strong></div>
+      <div class="budget-item">🥚 Яйца <strong>~250 ₽</strong></div>
+      <div class="budget-item">🥔 Овощи <strong>~800 ₽</strong></div>
+      <div class="budget-item">🍎 Фрукты <strong>~700 ₽</strong></div>
+      <div class="budget-item">🌾 Крупы <strong>~600 ₽</strong></div>
+      <div class="budget-item">🧂 Приправы <strong>~500 ₽</strong></div>
+      <div class="budget-item" style="background:var(--green);color:#fff;"><strong>≈5500 ₽</strong></div>
+    </div>
+    <p style="color:var(--muted);margin-top:8px;">На человека: ~2750 ₽/нед = ~390 ₽/день</p>
+  </div>
+
+  <!-- Tips -->
+  <div class="section">
+    <h2>💡 Лайфхаки</h2>
+    <div class="shop-cat"><h3>⏱️ Экономия времени</h3>
+      • 🍲 Бульон на 2 супа — свари в Пн, используй в Ср<br>
+      • 🥧 Запеканка — одна готовка на 2–3 завтрака<br>
+      • 🍲 Рагу — вари кастрюлю на 2 ужина<br>
+      • 🍗 Котлеты/фрикадельки — лепи ×2, половину в морозилку
+    </div>
+    <div class="shop-cat"><h3>🔄 Замена продуктов</h3>
+      • Минтай → хек, треска, судак<br>
+      • Индейка → куриное филе<br>
+      • Кабачок → цукини, патиссон<br>
+      • Тыква → батат
+    </div>
+    <div class="shop-cat"><h3>💰 Как сэкономить</h3>
+      • Курицу бери целиком — дешевле на 30%<br>
+      • Приправы на развес — в 3–5× дешевле пакетиков<br>
+      • Творог в больших упаковках (экономия ~20%)
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  🍀 Приятного аппетита и здоровья! &nbsp;|&nbsp;
+  <a href="https://github.com/lkaliturin220-svg/kidney-diet" style="color:var(--green);">GitHub</a>
+  &nbsp;|&nbsp; рецепты обновляются
+</footer>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    const target = document.getElementById(tab.dataset.week === 'shop' ? 'shop' : tab.dataset.week === 'season' ? 'season' : 'w' + tab.dataset.week);
+    if (target) target.classList.add('active');
+    window.scrollTo({ top: 200, behavior: 'smooth' });
+  });
+});
+
+// Save checkbox state to localStorage
+document.querySelectorAll('input[type=checkbox]').forEach(cb => {
+  const saved = localStorage.getItem('shop_' + cb.id);
+  if (saved === 'true') cb.checked = true;
+  cb.addEventListener('change', () => localStorage.setItem('shop_' + cb.id, cb.checked));
+});
+</script>
+
+</body>
+</html>
