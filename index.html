@@ -111,6 +111,7 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: .8em
     <div class="tab" data-week="4">📅 Неделя 4</div>
     <div class="tab tab-all" data-week="shop">🛒 Список покупок</div>
     <div class="tab tab-all" data-week="season">🧂 Приправы</div>
+    <div class="tab tab-all" data-week="recipes">📖 Рецепты</div>
   </div>
   <button class="print-btn" onclick="window.print()" style="float:right;margin-top:-40px;">🖨️ Печать</button>
 
@@ -403,6 +404,318 @@ footer { text-align: center; padding: 20px; color: var(--muted); font-size: .8em
     </div>
   </div>
 
+  <!-- Recipes -->
+  <div class="week-panel" id="recipes">
+    <div class="section">
+      <h2>📖 Все рецепты</h2>
+
+      <h3 id="rec-oatmeal" style="margin-top:16px;">🥣 Овсянка с тушёным яблоком</h3>
+      <p style="color:var(--muted);">На 2 порции | 15 мин</p>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Овсяные хлопья</td><td>80 г</td></tr>
+      <tr><td>Вода</td><td>400 мл</td></tr>
+      <tr><td>Яблоки</td><td>2 шт</td></tr>
+      <tr><td>Корица, ванилин</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Хлопья + вода, довести до кипения, 3 мин помешивая</li>
+        <li>Яблоки нарежь кубиками, потуши 5 мин с 3 ст.л. воды + корицей</li>
+        <li>Выложи яблоки на кашу, посыпь ванилином</li>
+      </ol>
+
+      <h3 id="rec-casserole" style="margin-top:16px;">🥧 Творожная запеканка</h3>
+      <p style="color:var(--muted);">На 2–3 дня! | 45 мин</p>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Творог 5%</td><td>700 г</td></tr>
+      <tr><td>Яйца</td><td>3 шт</td></tr>
+      <tr><td>Манка</td><td>3 ст.л.</td></tr>
+      <tr><td>Яблоко (натёртое)</td><td>1 крупное</td></tr>
+      <tr><td>Сметана</td><td>2 ст.л.</td></tr>
+      <tr><td>Корица, ванилин</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Смешай творог + яйца + манку + тёртое яблоко + корицу + ванилин</li>
+        <li>Выложи в смазанную форму, разровняй</li>
+        <li>Смажь верх сметаной</li>
+        <li>Духовка 180°C на 35–40 мин</li>
+      </ol>
+      <p style="color:var(--muted);">❄️ Хранится в холодильнике 3 дня!</p>
+
+      <h3 id="rec-chicken-soup" style="margin-top:16px;">🍲 Куриный суп с вермишелью</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Куриная грудка</td><td>350 г</td></tr>
+      <tr><td>Морковь</td><td>1 шт</td></tr>
+      <tr><td>Лук</td><td>1 шт</td></tr>
+      <tr><td>Вермишель-паутинка</td><td>80 г</td></tr>
+      <tr><td>Лавровый лист</td><td>2 шт</td></tr>
+      <tr><td>Укроп, тимьян, перец</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Грудку залей 1.8 л воды, доведи до кипения, сними пену</li>
+        <li>Брось целую луковицу + лавровый лист, вари 30 мин</li>
+        <li>Вынь лук, достань мясо. В бульон — тёртую морковь, вари 5 мин</li>
+        <li>Засыпь вермишель, вари 3 мин. Мясо нарежь кубиками, верни</li>
+      </ol>
+
+      <h3 id="rec-pumpkin-soup" style="margin-top:16px;">🎃 Тыквенный суп-пюре</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Тыква</td><td>600 г</td></tr>
+      <tr><td>Морковь</td><td>2 шт</td></tr>
+      <tr><td>Лук</td><td>1 шт</td></tr>
+      <tr><td>Сметана</td><td>2 ст.л.</td></tr>
+      <tr><td>Имбирь, перец, семечки</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Тыкву кубиками, морковь кружками, лук полукольцами</li>
+        <li>Лук припусти 3 мин на капле масла, добавь тыкву + морковь</li>
+        <li>Залей водой (~800 мл), вари 20 мин до мягкости</li>
+        <li>Пробей блендером. Подавай с ложкой сметаны и семечками</li>
+      </ol>
+
+      <h3 id="rec-buckwheat-soup" style="margin-top:16px;">🌾 Гречневый суп</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Куриная грудка</td><td>300 г</td></tr>
+      <tr><td>Гречка</td><td>100 г</td></tr>
+      <tr><td>Картофель</td><td>2 шт</td></tr>
+      <tr><td>Морковь</td><td>1 шт</td></tr>
+      <tr><td>Лук</td><td>1 шт</td></tr>
+      <tr><td>Лавровый лист, перец, укроп</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Свари грудку 25 мин в 1.5 л воды с лавровым листом</li>
+        <li>Достань мясо, в бульон — картошку кубиками</li>
+        <li>Через 7 мин — гречку + тёртую морковь + лук</li>
+        <li>Вари 12 мин. Мясо нарежь, верни</li>
+      </ol>
+
+      <h3 id="rec-meatball-soup" style="margin-top:16px;">🧆 Овощной суп с фрикадельками</h3>
+      <p style="color:var(--muted);">Фрикадельки: фарш индейки 300 г + яйцо 1 шт + базилик + перец + укроп</p>
+      <table><tr><th>Ингредиент (суп)</th><th>Кол-во</th></tr>
+      <tr><td>Картофель</td><td>3 шт</td></tr>
+      <tr><td>Морковь</td><td>1 шт</td></tr>
+      <tr><td>Капуста</td><td>200 г</td></tr>
+      <tr><td>Лук</td><td>½ шт</td></tr>
+      <tr><td>Лавровый лист, перец, петрушка</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Смешай фарш с яйцом + приправами, скатай фрикадельки (~20 шт)</li>
+        <li>В кипящую воду (1.5 л) — картошку кубиками + лавровый лист</li>
+        <li>Через 8 мин — шинкованную капусту + тёртую морковь + лук</li>
+        <li>Ещё через 5 мин — аккуратно опусти фрикадельки, вари 10–12 мин</li>
+      </ol>
+
+      <h3 id="rec-cutlets" style="margin-top:16px;">🍗 Паровые куриные котлеты</h3>
+      <p style="color:var(--muted);">≈8 шт, можно заморозить половину!</p>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Куриный фарш</td><td>500 г</td></tr>
+      <tr><td>Яйцо</td><td>1 шт</td></tr>
+      <tr><td>Лук (натёртый)</td><td>1 шт</td></tr>
+      <tr><td>Чеснок сушёный</td><td>1 ч.л.</td></tr>
+      <tr><td>Паприка</td><td>1 ч.л.</td></tr>
+      <tr><td>Укроп, перец</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Всё смешай, вымеси 2 мин</li>
+        <li>Мокрыми руками слепи 8 котлет</li>
+        <li>В пароварку / мантоварку на 25–30 мин</li>
+      </ol>
+
+      <h3 id="rec-pollock" style="margin-top:16px;">🐟 Минтай запечённый с овощами</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Минтай (филе)</td><td>500 г</td></tr>
+      <tr><td>Морковь</td><td>2 шт</td></tr>
+      <tr><td>Лук</td><td>1 шт</td></tr>
+      <tr><td>Лимонный сок</td><td>1 ст.л.</td></tr>
+      <tr><td>Базилик, укроп, перец</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Морковь натри, лук тонкими полукольцами</li>
+        <li>На фольгу: половина овощей → рыба → остальные овощи</li>
+        <li>Сбрызни лимонным соком, посыпь приправами</li>
+        <li>Заверни конвертом. Духовка 180°C на 25 мин</li>
+      </ol>
+
+      <h3 id="rec-meatballs" style="margin-top:16px;">🧆 Тефтели из индейки в сметанном соусе</h3>
+      <p style="color:var(--muted);">≈16 шт (на 2 раза)</p>
+      <table><tr><th>Тефтели</th><th>Кол-во</th></tr>
+      <tr><td>Фарш индейки</td><td>500 г</td></tr>
+      <tr><td>Рис отварной</td><td>5 ст.л.</td></tr>
+      <tr><td>Морковь (тёртая)</td><td>1 шт</td></tr>
+      <tr><td>Яйцо</td><td>1 шт</td></tr>
+      <tr><td>Орегано, перец, петрушка</td><td>по вкусу</td></tr></table>
+      <p style="color:var(--muted);">Соус: сметана 3 ст.л. + вода 150 мл + чеснок + укроп + перец</p>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Смешай всё для тефтелей, скатай шарики (~16 шт)</li>
+        <li>Выложи в сотейник, залей водой на ⅓ высоты</li>
+        <li>Туши 20 мин под крышкой</li>
+        <li>Смешай соус, залей за 5 мин до готовности</li>
+      </ol>
+
+      <h3 id="rec-chicken-zucchini" style="margin-top:16px;">🍗 Тушёная курица с кабачком</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Куриное филе</td><td>400 г</td></tr>
+      <tr><td>Кабачок</td><td>1 крупный</td></tr>
+      <tr><td>Морковь</td><td>1 шт</td></tr>
+      <tr><td>Лук</td><td>1 шт</td></tr>
+      <tr><td>Сметана</td><td>2 ст.л.</td></tr>
+      <tr><td>Вода</td><td>150 мл</td></tr>
+      <tr><td>Куркума, чеснок, укроп, перец</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Филе кубиками, обжарь 2 мин на сковороде</li>
+        <li>Добавь лук + тёртую морковь, помешивай 3 мин</li>
+        <li>Кабачок кубиками. Влей воду + сметану + куркуму</li>
+        <li>Туши 20 мин под крышкой. В конце — чеснок + укроп</li>
+      </ol>
+
+      <h3 id="rec-baked-chicken" style="margin-top:16px;">🍖 Запечённая курица с картошкой</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Куриные бёдра (без кожи)</td><td>4 шт</td></tr>
+      <tr><td>Картофель</td><td>6 шт</td></tr>
+      <tr><td>Лук</td><td>2 шт</td></tr>
+      <tr><td>Морковь</td><td>1 шт</td></tr>
+      <tr><td>Сметана</td><td>2 ст.л.</td></tr>
+      <tr><td>Паприка, чеснок, тимьян, перец</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Бёдра натри паприкой + чесноком + тимьяном + перцем</li>
+        <li>Картошку дольками, лук полукольцами, морковь кружками</li>
+        <li>Смешай овощи с маслом + паприкой. В форму: овощи, сверху бёдра</li>
+        <li>Смажь курицу сметаной. Духовка 180°C на 45–50 мин</li>
+      </ol>
+
+      <h3 id="rec-fish-cutlets" style="margin-top:16px;">🐟 Рыбные котлеты паровые</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Филе минтая/хека</td><td>500 г</td></tr>
+      <tr><td>Яйцо</td><td>1 шт</td></tr>
+      <tr><td>Лук (натёртый)</td><td>1 шт</td></tr>
+      <tr><td>Манка</td><td>2 ст.л.</td></tr>
+      <tr><td>Укроп, лимонный сок, перец, базилик</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Рыбу пропусти через мясорубку или мелко поруби</li>
+        <li>Смешай с яйцом, луком, манкой, приправами</li>
+        <li>Дай постоять 10 мин. Слепи 8 котлет. На пар 20 мин</li>
+        <li>Сбрызни лимонным соком при подаче</li>
+      </ol>
+
+      <h3 id="rec-ragu" style="margin-top:16px;">🥗 Овощное рагу</h3>
+      <p style="color:var(--muted);">На 2 раза (4 порции)</p>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Картофель</td><td>5 шт</td></tr>
+      <tr><td>Кабачок</td><td>1 шт</td></tr>
+      <tr><td>Морковь</td><td>3 шт</td></tr>
+      <tr><td>Капуста</td><td>300 г</td></tr>
+      <tr><td>Лук</td><td>2 шт</td></tr>
+      <tr><td>Томатная паста (без соли)</td><td>1.5 ст.л.</td></tr>
+      <tr><td>Паприка, чеснок, перец, укроп, лавровый</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Картошку кубиками, морковь полукружками</li>
+        <li>Лук + морковь потоми 4 мин на масле</li>
+        <li>Добавь картошку + воду (300 мл), туши 10 мин</li>
+        <li>Капусту нашинкуй, кабачок кубиками — в кастрюлю</li>
+        <li>Разведи томатную пасту, влей. Туши ещё 15 мин. В конце — чеснок + укроп</li>
+      </ol>
+
+      <h3 id="rec-puree" style="margin-top:16px;">🥔 Картофельное пюре</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Картофель</td><td>7–8 шт</td></tr>
+      <tr><td>Молоко горячее</td><td>150 мл</td></tr>
+      <tr><td>Масло сливочное</td><td>30 г</td></tr>
+      <tr><td>Чеснок, мускатный орех, перец</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Картошку отвари до мягкости (20–25 мин)</li>
+        <li>Слей воду, разомни с маслом</li>
+        <li>Влей горячее молоко, взбей до воздушности</li>
+        <li>Приправы: чеснок + мускатный орех (щепотка!) + перец</li>
+      </ol>
+
+      <h3 id="rec-apple-chips" style="margin-top:16px;">🍎 Яблочные чипсы «Сладкий хруст»</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Яблоки</td><td>3 шт</td></tr>
+      <tr><td>Корица</td><td>1 ч.л.</td></tr>
+      <tr><td>Ванилин</td><td>щепотка</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Яблоки нарежь тонкими кольцами (2–3 мм), удали сердцевину</li>
+        <li>Разложи на противне с бумагой в один слой</li>
+        <li>Посыпь корицей + ванилин</li>
+        <li>Духовка 100°C на 1–1.5 часа с приоткрытой дверцей. Остуди!</li>
+      </ol>
+
+      <h3 id="rec-chickpea" style="margin-top:16px;">🥜 Нутовые хрустики «Золотые шарики»</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Нут консервированный (без соли)</td><td>1 банка</td></tr>
+      <tr><td>Масло растительное</td><td>1 ст.л.</td></tr>
+      <tr><td>Паприка, чеснок, куркума</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Нут промой, обсуши полотенцем</li>
+        <li>Смешай с маслом + приправами</li>
+        <li>На противень в один слой. Духовка 200°C на 25–30 мин, в середине встряхни</li>
+      </ol>
+
+      <h3 id="rec-zucchini" style="margin-top:16px;">🥒 Кабачковые палочки «Зелёный фри»</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Кабачок</td><td>1 крупный</td></tr>
+      <tr><td>Яйцо</td><td>1 шт</td></tr>
+      <tr><td>Манка</td><td>3 ст.л.</td></tr>
+      <tr><td>Паприка, чеснок, орегано</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Кабачок нарежь брусочками как картошку фри</li>
+        <li>Взбей яйцо. В миске смешай манку + приправы</li>
+        <li>Обмакни палочки в яйцо, обваляй в манке</li>
+        <li>На противень с бумагой, сбрызни маслом. Духовка 200°C на 20 мин</li>
+      </ol>
+
+      <h3 id="rec-lavash" style="margin-top:16px;">🌯 Лаваш-рулетики «Сырные улитки»</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Лаваш тонкий</td><td>1 лист</td></tr>
+      <tr><td>Творог 5%</td><td>200 г</td></tr>
+      <tr><td>Сыр неострый (тёртый)</td><td>80 г</td></tr>
+      <tr><td>Укроп свежий</td><td>пучок</td></tr>
+      <tr><td>Чеснок</td><td>1 зубчик</td></tr>
+      <tr><td>Огурец</td><td>½ шт</td></tr>
+      <tr><td>Сметана</td><td>1 ст.л.</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Смешай творог + сыр + сметану + чеснок + укроп</li>
+        <li>Огурец нарежь тонкой соломкой</li>
+        <li>Лаваш намажь творожной массой, разложи огурец, сверни рулет</li>
+        <li>В плёнку, в холодильник на 30 мин. Нарежь кружками по 2 см</li>
+      </ol>
+
+      <h3 id="rec-energy" style="margin-top:16px;">⚡ Энергетические шарики «Кошачьи лапки»</h3>
+      <p style="color:var(--muted);">≈16 шт, без выпечки!</p>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Бананы спелые</td><td>2 шт</td></tr>
+      <tr><td>Овсяные хлопья</td><td>150 г</td></tr>
+      <tr><td>Творог 5%</td><td>100 г</td></tr>
+      <tr><td>Яблоко (натёртое)</td><td>1 шт</td></tr>
+      <tr><td>Корица, ванилин</td><td>по вкусу</td></tr>
+      <tr><td>Кокосовая стружка</td><td>для обсыпки</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Бананы разомни вилкой в пюре</li>
+        <li>Добавь творог + хлопья + тёртое яблоко + корицу + ванилин</li>
+        <li>Вымеси — получится липкое тесто</li>
+        <li>Мокрыми руками скатай шарики, обваляй в кокосовой стружке</li>
+        <li>В холодильник на 30 мин</li>
+      </ol>
+
+      <h3 id="rec-oat-cookies" style="margin-top:16px;">🍪 Бананово-овсяное печенье «Кошачьи ушки»</h3>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Бананы спелые</td><td>2 шт</td></tr>
+      <tr><td>Овсяные хлопья</td><td>150 г</td></tr>
+      <tr><td>Корица</td><td>½ ч.л.</td></tr>
+      <tr><td>Изюм (промытый)</td><td>горсть</td></tr>
+      <tr><td>Семечки тыквенные</td><td>горсть</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Бананы разомни вилкой</li>
+        <li>Смешай с хлопьями + корицей + изюмом + семечками</li>
+        <li>Дай постоять 5 мин. Мокрыми руками лепи печеньки</li>
+        <li>На противень с бумагой. Духовка 180°C на 15–18 мин</li>
+      </ol>
+
+      <h3 id="rec-pear" style="margin-top:16px;">🍐 Грушевые дольки с корицей</h3>
+      <p style="color:var(--muted);">2 минуты!</p>
+      <table><tr><th>Ингредиент</th><th>Кол-во</th></tr>
+      <tr><td>Груши твёрдые</td><td>2 шт</td></tr>
+      <tr><td>Лимонный сок</td><td>½ ч.л.</td></tr>
+      <tr><td>Корица</td><td>по вкусу</td></tr></table>
+      <ol style="margin:8px 0;padding-left:20px;">
+        <li>Груши нарежь дольками</li>
+        <li>Сбрызни лимонным соком (не потемнеют!)</li>
+        <li>Посыпь корицей</li>
+      </ol>
+    </div>
+  </div>
+
   <!-- Rules -->
   <div class="section" id="rules">
     <h2>⚠️ Главные правила</h2>
@@ -472,7 +785,7 @@ document.querySelectorAll('.tab').forEach(tab => {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     document.querySelectorAll('.week-panel').forEach(p => p.classList.remove('active'));
     tab.classList.add('active');
-    const target = document.getElementById(tab.dataset.week === 'shop' ? 'shop' : tab.dataset.week === 'season' ? 'season' : 'w' + tab.dataset.week);
+    const target = document.getElementById(tab.dataset.week === 'shop' ? 'shop' : tab.dataset.week === 'season' ? 'season' : tab.dataset.week === 'recipes' ? 'recipes' : 'w' + tab.dataset.week);
     if (target) target.classList.add('active');
     window.scrollTo({ top: 200, behavior: 'smooth' });
   });
